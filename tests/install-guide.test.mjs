@@ -1,5 +1,5 @@
 // Beta tester install guide (#523, S3-T2, BLD-4465). Node test runner, no browser:
-// node --test tests/
+// node --test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
