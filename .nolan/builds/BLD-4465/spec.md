@@ -1,0 +1,43 @@
+# BLD-4465: Beta tester install guide (#523, S3-T2)
+
+Build: BLD-4465
+Spec-Author: Pierce
+Words: 710
+Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
+
+## Contract (from the issue)
+- A section with id `install-help` on the download page, directly under the Download button, opened by the link "Windows warned you? Here's what to do."
+- Whole guide visible at once, no tabs: three numbered steps and one stop note, in the copy below, in NOLAN's first-person voice.
+- The stop note never advises turning Smart App Control off.
+- The guide's Download link uses the same fixed URL as the button. Nothing links to GitHub release pages except that URL.
+- One labels file, `install-labels.json`, holds every quoted Windows or browser label; the copy may quote no other label.
+- A README note says steps 1 and 2 go when a signed installer with reputation ships (S3-T4); step 3 stays.
+
+## Copy (exact, from the spec)
+- Link: "Windows warned you? Here's what to do."
+- Heading: "Installing me while I'm new"
+- Intro: "Windows doesn't know me yet, so it asks you to be sure. It takes three clicks."
+- Step 1: "If your browser says the download "isn't commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway."
+- Step 2: "Open it. If Windows says "Windows protected your PC", click More info, then Run anyway."
+- Step 3: "I install myself and open on my own. Setting me up takes about three minutes."
+- Stop note: "If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC needs the signed version of me, which is coming."
+
+## Requirements and tests (tests/install-guide.test.mjs, node test runner, no browser)
+- REQ-4465-1: `#install-help` exists as a section, with exactly three numbered steps (an ordered list of three items) and one stop note. (S3-R6)
+- REQ-4465-2: the page has the link "Windows warned you? Here's what to do." pointing at `#install-help`, placed in the hero next to the Download button, and the section comes straight after the hero.
+- REQ-4465-3: the section's text is exactly the copy above (heading, intro, three steps, stop note).
+- REQ-4465-4: every quoted label and every button name in the guide is listed in `install-labels.json`, and every label in that file appears in the guide.
+- REQ-4465-5: every image in the guide exists on disk and has non-empty alt text.
+- REQ-4465-6: every download link on the page equals the fixed URL; no link points at github.com/.../releases other than that URL; the guide has its own Download link.
+- REQ-4465-7: the guide has no emoji and none of the jargon words (installer, executable, .exe, SmartScreen) in its prose.
+- REQ-4465-8: the stop note never tells the person to turn Smart App Control off (no "turn off/disable/switch off ... Smart App Control" instruction except the "don't").
+
+## Build notes (Claude Project, 2026-12-09)
+- Screenshots are owed. The spec asks for one real screenshot per step, taken on a clean Windows 11 account; the cloud cannot take one, and a mocked-up Windows dialog would mislead. The guide ships text-only; REQ-4465-5 checks any picture added later. Labels in `install-labels.json` carry `checked: null` until someone checks them on a real PC (Chrome's wording for low-reputation downloads has moved over time; Edge's flyout matches the spec).
+- Look: the spec says the look needs /design and no DESIGN LOCKED pick exists on #523. I used the page's existing glass card, number circles and fine text, nothing new. T-Bot can restyle without changing the contract.
+- The hero's approved "unknown publisher" line stays as it is (Tucker approved it 2026-11-17); the guide link is added after it.
+- Publishing: merging publishes the page. The spec says Tucker gives his yes to the exact text before publish, so the PR says not to merge without it.
+- Proof runs (clean Windows 11 tester in Edge and Chrome, Smart App Control check) are PC/human runs, recorded in the S3 report, not in this PR.
+
+## Out of scope
+Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).
