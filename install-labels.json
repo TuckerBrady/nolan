@@ -1,0 +1,12 @@
+{
+  "about": "Every Windows or browser label the install guide (#install-help in index.html) quotes, exactly as the person sees it. When Microsoft or Google renames one, change it here and in the guide; tests/install-guide.test.mjs keeps the two in step. checked: the date someone last saw the label on a real PC (null until then).",
+  "labels": [
+    { "text": "isn't commonly downloaded", "where": "Edge and Chrome download warning", "checked": null },
+    { "text": "Keep", "where": "Edge download menu (three dots), Chrome download warning", "checked": null },
+    { "text": "Show more", "where": "Edge 'Make sure you trust' box", "checked": null },
+    { "text": "Keep anyway", "where": "Edge 'Make sure you trust' box", "checked": null },
+    { "text": "Windows protected your PC", "where": "Windows SmartScreen window title", "checked": null },
+    { "text": "More info", "where": "Windows SmartScreen window", "checked": null },
+    { "text": "Run anyway", "where": "Windows SmartScreen window, after More info", "checked": null }
+  ]
+}
