@@ -87,7 +87,17 @@ test('REQ-4465-3: the guide is built only from plain, always-shown parts', () =>
   }
   for (const m of s.matchAll(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/g))
     for (const c of (m[1] ?? m[2]).split(/\s+/).filter(Boolean))
-      assert.ok(OWN_CLASSES.includes(c), `class "${c}" is one of the guide's own`);
+      assert.ok(OWN_CLASSES.includes(c), `class "${c}" is one of the guide's own`);  for (const m of s.matchAll(/\bid\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g))
+    assert.equal(m[1] ?? m[2] ?? m[3], 'install-help-title', 'the only id inside the guide is its heading');
+  for (const m of s.matchAll(/\brole\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g))
+    assert.equal(m[1] ?? m[2] ?? m[3], 'list', 'the only role inside the guide is list');
+  assert.match(html, /<section id="install-help" aria-labelledby="install-help-title">/, 'the section tag is exactly as built');
+});
+
+test('REQ-4465-3: no inline style or handler anywhere on the page can hide or rewrite the guide', () => {
+  assert.doesNotMatch(html, /<[a-zA-Z][^>]*\son[a-z]+\s*=/i, 'no on<event> attributes on the page');
+  for (const m of html.matchAll(/<[a-zA-Z][^>]*\sstyle\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi))
+    assert.match(m[1] ?? m[2] ?? m[3], /^--d:\d$/, 'inline styles on the page are only reveal delays (--d:N)');
 });
 
 // The page's styles and scripts can hide or rewrite any part of the guide in ways a static
@@ -108,7 +118,7 @@ const sha = (t) => createHash('sha256').update(t).digest('hex');
 const blocks = (tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi'))].map((m) => m[0]).join('\n');
 test('REQ-4465-3: nothing in the page styles or scripts hides or changes the guide', () => {
   assert.doesNotMatch(html, /<link\b[^>]*\bstylesheet\b/i, 'no outside stylesheet');
-  assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=/i, 'no outside script');
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=/i, 'no outside script (a new one, e.g. nolan PR 1 brain3d.site.js, must be allowed here by name and pinned by hash)');
   assert.ok(html.includes(GUIDE_CSS), "the guide's own CSS rules are exactly as built");
   assert.equal(sha(blocks('style')), STYLE_SHA256, 'page styles changed: check the guide still shows whole, then update STYLE_SHA256');
   assert.equal(sha(blocks('script')), SCRIPT_SHA256, 'page scripts changed: check the guide still shows whole, then update SCRIPT_SHA256');

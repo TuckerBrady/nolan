@@ -2,13 +2,13 @@
   "build": "BLD-4465",
   "issue": 523,
   "requested_at": "2026-12-09T08:23:55Z",
-  "wall_time_minutes": 75,
-  "rework_rounds": 3,
-  "qa_defects": 20,
+  "wall_time_minutes": 95,
+  "rework_rounds": 4,
+  "qa_defects": 24,
   "seats": {
     "spec": "Pierce",
     "build": "Claude Project",
     "qa": "QA agent"
   },
-  "qa_round": 4
+  "qa_round": 5
 }
