@@ -96,7 +96,7 @@ h1{font-weight:300;font-size:clamp(2.6rem,7.5vw,4.6rem);line-height:1.05;letter-
 .install-steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;color:var(--ink-2)}
 .install-steps li::before{content:counter(step);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--ink)}
 .stop-note{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink-2)}
-.install-card .fine a,.cta-row .fine a{color:var(--ink-2)}
+.install-card .fine a{color:var(--ink-2)}
 
 /* sections */
 section{padding:clamp(72px,12vw,140px) 0}
@@ -211,7 +211,7 @@ html:not(.js) .brain-frame{display:none}
       <div class="glass install-card">
         <h2 id="install-help-title">Installing me while I'm new</h2>
         <p class="note">Windows doesn't know me yet, so it asks you to be sure. It takes three clicks.</p>
-        <ol class="install-steps">
+        <ol class="install-steps" role="list">
           <li>If your browser says the download "isn't commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway.</li>
           <li>Open it. If Windows says "Windows protected your PC", click More info, then Run anyway.</li>
           <li>I install myself and open on my own. Setting me up takes about three minutes.</li>

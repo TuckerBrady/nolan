@@ -2,7 +2,7 @@
 
 Build: BLD-4465
 Spec-Author: Pierce
-Words: 710
+Words: 885
 Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
 
 ## Contract (from the issue)
@@ -25,12 +25,12 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 ## Requirements and tests (tests/install-guide.test.mjs, node test runner, no browser)
 - REQ-4465-1: `#install-help` exists as a section, with exactly three numbered steps (an ordered list of three items) and one stop note. (S3-R6)
 - REQ-4465-2: the page has the link "Windows warned you? Here's what to do." pointing at `#install-help`, placed in the hero next to the Download button, and the section comes straight after the hero.
-- REQ-4465-3: the section's text is exactly the copy above (heading, intro, three steps, stop note).
+- REQ-4465-3: the section's text is exactly the copy above (heading, intro, three steps, stop note, then the Download for Windows link) and nothing else, with no part hidden.
 - REQ-4465-4: every quoted label and every button name in the guide is listed in `install-labels.json`, and every label in that file appears in the guide.
 - REQ-4465-5: every image in the guide exists on disk and has non-empty alt text.
 - REQ-4465-6: every download link on the page equals the fixed URL; no link points at github.com/.../releases other than that URL; the guide has its own Download link.
 - REQ-4465-7: the guide has no emoji and none of the jargon words (installer, executable, .exe, SmartScreen) in its prose.
-- REQ-4465-8: the stop note never tells the person to turn Smart App Control off (no "turn off/disable/switch off ... Smart App Control" instruction except the "don't").
+- REQ-4465-8: nothing in the guide tells the person to turn Smart App Control off (no "turn off/disable/switch off ... Smart App Control" instruction except the "don't").
 
 ## Build notes (Claude Project, 2026-12-09)
 - Screenshots are owed. The spec asks for one real screenshot per step, taken on a clean Windows 11 account; the cloud cannot take one, and a mocked-up Windows dialog would mislead. The guide ships text-only; REQ-4465-5 checks any picture added later. Labels in `install-labels.json` carry `checked: null` until someone checks them on a real PC (Chrome's wording for low-reputation downloads has moved over time; Edge's flyout matches the spec).
@@ -38,6 +38,13 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 - The hero's approved "unknown publisher" line stays as it is (Tucker approved it 2026-11-17); the guide link is added after it.
 - Publishing: merging publishes the page. The spec says Tucker gives his yes to the exact text before publish, so the PR says not to merge without it.
 - Proof runs (clean Windows 11 tester in Edge and Chrome, Smart App Control check) are PC/human runs, recorded in the S3 report, not in this PR.
+
+- REQ-4465-9: the README says steps 1 and 2 and the stop note go once a signed installer ships (S3-T4), and step 3 stays.
+
+## QA round 1 (FAIL, P2) and fixes
+- P2: a wrong page could pass: extra paragraphs (even one advising to turn Smart App Control off) or a hidden intro went unnoticed. Fixed: REQ-4465-3 pins the whole section text and bans hidden parts; REQ-4465-8 scans the whole section.
+- P3s taken: hrefs read in any quoting (REQ-4465-6); README test pinned to the exact removal sentence as REQ-4465-9; the link colour rule no longer touches the hero's existing "Join the beta" link; the steps list has role="list" for VoiceOver.
+- P3s left: the hero guide link is a text link under 24px tall (spaced, like the page's other inline links); "It takes three clicks" is the spec's exact copy, though the Edge path plus the Windows window is closer to six clicks: flagged for Tucker's read of the text.
 
 ## Out of scope
 Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).

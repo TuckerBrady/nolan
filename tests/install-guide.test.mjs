@@ -70,6 +70,9 @@ test('REQ-4465-3: the guide says exactly the agreed copy', () => {
   assert.ok(text(s).includes(COPY.intro), 'intro');
   assert.deepEqual(steps(s), COPY.steps);
   assert.equal(text(stopNote(s)[0]), COPY.stop);
+  const whole = [COPY.heading, COPY.intro, ...COPY.steps, COPY.stop, 'Download for Windows'].join(' ');
+  assert.equal(text(s), whole, 'the section says nothing else');
+  assert.doesNotMatch(s, /\shidden\b|aria-hidden="true"|display:\s*none|visibility:\s*hidden/i, 'no part of the guide is hidden');
 });
 
 test('REQ-4465-4: every quoted label is in install-labels.json, and every listed label is used', () => {
@@ -98,7 +101,7 @@ test('REQ-4465-5: every picture in the guide exists and has alt text', () => {
 });
 
 test('REQ-4465-6: download links all use the fixed URL and the guide has one', () => {
-  const hrefs = [...html.matchAll(/\bhref="([^"]+)"/g)].map((m) => decode(m[1]));
+  const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map((m) => decode(m[1] ?? m[2] ?? m[3]));
   const dl = hrefs.filter((h) => /download|\.exe\b|releases/i.test(h));
   assert.ok(dl.length >= 3, 'hero, guide and closing download links');
   for (const h of dl) assert.equal(h, FIXED);
@@ -115,16 +118,16 @@ test('REQ-4465-7: no emoji and no jargon in the guide', () => {
     assert.doesNotMatch(prose, w);
 });
 
-test('REQ-4465-8: the stop note never tells the person to turn Smart App Control off', () => {
-  const t = text(stopNote(section())[0]);
+test('REQ-4465-8: the guide never tells the person to turn Smart App Control off', () => {
+  const t = text(section());
   const bare = t.replace(/don't turn Smart App Control off/g, '');
   assert.doesNotMatch(bare, /\b(turn|switch|disable|toggle)\b[^.]*Smart App Control|Smart App Control[^.]*\b(off|disabled?)\b/i);
   assert.match(t, /don't turn Smart App Control off/);
 });
 
-test('REQ-4465-1: README says when steps 1 and 2 go', () => {
-  const r = readFileSync(join(root, 'README.md'), 'utf8');
+test('REQ-4465-9: README says steps 1 and 2 and the stop note go once a signed build ships, step 3 stays', () => {
+  const r = readFileSync(join(root, 'README.md'), 'utf8').replace(/\s+/g, ' ');
   assert.match(r, /install-help/);
-  assert.match(r, /signed/i);
-  assert.match(r, /step 3/i);
+  assert.match(r, /When a signed installer with reputation ships \(S3-T4\), remove steps 1 and 2 and the stop note\.\*\* Keep step 3\./);
+  assert.match(r, /install-labels\.json/);
 });
