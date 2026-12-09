@@ -2,7 +2,7 @@
 
 Build: BLD-4465
 Spec-Author: Pierce
-Words: 1283
+Words: 1341
 Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
 
 ## Contract (from the issue)
@@ -59,6 +59,9 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 ## QA round 4 (FAIL, P2) and fixes
 - P2: any id inside the guide could pick up a page rule (#core covers the card), and inline styles or on-event handlers elsewhere on the page sat outside the pins. Fixed: the only id in the guide is install-help-title, the only role is list, the section tag is pinned; no on-event attribute anywhere on the page; every inline style on the page must be a reveal delay (--d:N), as all are today.
 - P3 left: an element elsewhere on the page reusing a positioned rule could still cover the guide; that needs a visible edit a reviewer would see.
+
+## QA round 5 (FAIL, P2) and fix
+- P2: the in-section allow-list was read by regex and misread HTML comments, unquoted and upper-case attributes, and javascript: links. Fixed as QA suggested: the guide's exact HTML is pinned (GUIDE_HTML), updated in the same change when pictures or a design pick land. Each of QA's wrong pages now fails.
 
 ## Out of scope
 Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).

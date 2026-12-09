@@ -78,6 +78,30 @@ test('REQ-4465-3: the guide says exactly the agreed copy', () => {
 const OWN_CLASSES = ['wrap', 'glass', 'install-card', 'note', 'install-steps', 'stop-note', 'fine'];
 const OWN_TAGS = ['div', 'h2', 'p', 'ol', 'li', 'a', 'img'];
 const OWN_ATTRS = ['class', 'id', 'href', 'role', 'aria-labelledby', 'src', 'alt'];
+// The guide is fixed copy in fixed markup, so its exact HTML is pinned. When the owed pictures or a
+// design pick land, update GUIDE_HTML in the same change (the checks below still apply).
+const GUIDE_HTML = `<section id="install-help" aria-labelledby="install-help-title">
+    <div class="wrap">
+      <div class="glass install-card">
+        <h2 id="install-help-title">Installing me while I'm new</h2>
+        <p class="note">Windows doesn't know me yet, so it asks you to be sure. It takes three clicks.</p>
+        <ol class="install-steps" role="list">
+          <li>If your browser says the download "isn't commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway.</li>
+          <li>Open it. If Windows says "Windows protected your PC", click More info, then Run anyway.</li>
+          <li>I install myself and open on my own. Setting me up takes about three minutes.</li>
+        </ol>
+        <p class="stop-note">If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC needs the signed version of me, which is coming.</p>
+        <p class="fine"><a href="https://github.com/TuckerBrady/nolan/releases/latest/download/NOLAN-Setup.exe">Download for Windows</a></p>
+      </div>
+    </div>
+  </section>`;
+test('REQ-4465-3: the guide section is exactly the built markup', () => {
+  const got = html.match(/<section\b[^>]*\bid="install-help"[\s\S]*?<\/section>/i);
+  assert.ok(got);
+  assert.equal(got[0], GUIDE_HTML);
+  assert.equal(html.split(GUIDE_HTML).length, 2, 'the guide appears once');
+});
+
 test('REQ-4465-3: the guide is built only from plain, always-shown parts', () => {
   const s = section();
   for (const tag of s.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
