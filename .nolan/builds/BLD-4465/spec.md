@@ -2,7 +2,7 @@
 
 Build: BLD-4465
 Spec-Author: Pierce
-Words: 1341
+Words: 1415
 Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
 
 ## Contract (from the issue)
@@ -16,11 +16,11 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 ## Copy (exact, from the spec)
 - Link: "Windows warned you? Here's what to do."
 - Heading: "Installing me while I'm new"
-- Intro: "Windows doesn't know me yet, so it asks you to be sure. It takes three clicks."
+- Intro: "Windows doesn't know me yet, so it asks you to be sure. It only takes a few clicks."
 - Step 1: "If your browser says the download "isn't commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway."
 - Step 2: "Open it. If Windows says "Windows protected your PC", click More info, then Run anyway."
 - Step 3: "I install myself and open on my own. Setting me up takes about three minutes."
-- Stop note: "If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC needs the signed version of me, which is coming."
+- Stop note: "If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC can't run me yet."
 
 ## Requirements and tests (tests/install-guide.test.mjs, node test runner, no browser)
 - REQ-4465-1: `#install-help` exists as a section, with exactly three numbered steps (an ordered list of three items) and one stop note. (S3-R6)
@@ -44,7 +44,7 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 ## QA round 1 (FAIL, P2) and fixes
 - P2: a wrong page could pass: extra paragraphs (even one advising to turn Smart App Control off) or a hidden intro went unnoticed. Fixed: REQ-4465-3 pins the whole section text and bans hidden parts; REQ-4465-8 scans the whole section.
 - P3s taken: hrefs read in any quoting (REQ-4465-6); README test pinned to the exact removal sentence as REQ-4465-9; the link colour rule no longer touches the hero's existing "Join the beta" link; the steps list has role="list" for VoiceOver.
-- P3s left: the hero guide link is a text link under 24px tall (spaced, like the page's other inline links); "It takes three clicks" is the spec's exact copy, though the Edge path plus the Windows window is closer to six clicks: flagged for Tucker's read of the text.
+- P3s left: the hero guide link is a text link under 24px tall (spaced, like the page's other inline links); "It only takes a few clicks. is the spec's exact copy, though the Edge path plus the Windows window is closer to six clicks: flagged for Tucker's read of the text.
 
 ## QA round 2 (FAIL, P2) and fixes
 - P2: a hidden guide part still passed (sr-only class, a stylesheet rule, inline style, inert). Fixed: a separate REQ-4465-3 test allows only the guide's own classes, bans hidden/inert/aria-hidden/inline style in the section, and fails on any stylesheet rule for the guide's classes that hides (display none, visibility, opacity 0, clip, 0/1px sizes, text-indent, scale 0). Checked with six wrong pages, each now fails.
@@ -62,6 +62,9 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 
 ## QA round 5 (FAIL, P2) and fix
 - P2: the in-section allow-list was read by regex and misread HTML comments, unquoted and upper-case attributes, and javascript: links. Fixed as QA suggested: the guide's exact HTML is pinned (GUIDE_HTML), updated in the same change when pictures or a design pick land. Each of QA's wrong pages now fails.
+
+## Copy change after QA round 6 (coordinator, 2026-12-09)
+- Wording is the build's call. Two lines changed from Pierce's draft: the intro now says "It only takes a few clicks." (the Edge path plus the Windows window is about six clicks, not three), and the stop note ends "That PC can't run me yet." (no promise of a signed version; signing #525 is not in V1). The copy list above shows the shipped text.
 
 ## Out of scope
 Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).

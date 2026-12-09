@@ -16,13 +16,13 @@ const FIXED = 'https://github.com/TuckerBrady/nolan/releases/latest/download/NOL
 const COPY = {
   link: "Windows warned you? Here's what to do.",
   heading: "Installing me while I'm new",
-  intro: "Windows doesn't know me yet, so it asks you to be sure. It takes three clicks.",
+  intro: "Windows doesn't know me yet, so it asks you to be sure. It only takes a few clicks.",
   steps: [
     'If your browser says the download "isn\'t commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway.',
     'Open it. If Windows says "Windows protected your PC", click More info, then Run anyway.',
     'I install myself and open on my own. Setting me up takes about three minutes.',
   ],
-  stop: "If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC needs the signed version of me, which is coming.",
+  stop: "If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC can't run me yet.",
 };
 
 const decode = (s) =>
@@ -84,13 +84,13 @@ const GUIDE_HTML = `<section id="install-help" aria-labelledby="install-help-tit
     <div class="wrap">
       <div class="glass install-card">
         <h2 id="install-help-title">Installing me while I'm new</h2>
-        <p class="note">Windows doesn't know me yet, so it asks you to be sure. It takes three clicks.</p>
+        <p class="note">Windows doesn't know me yet, so it asks you to be sure. It only takes a few clicks.</p>
         <ol class="install-steps" role="list">
           <li>If your browser says the download "isn't commonly downloaded", choose Keep. In Edge, click the three dots next to it, then Keep, then Show more, then Keep anyway.</li>
           <li>Open it. If Windows says "Windows protected your PC", click More info, then Run anyway.</li>
           <li>I install myself and open on my own. Setting me up takes about three minutes.</li>
         </ol>
-        <p class="stop-note">If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC needs the signed version of me, which is coming.</p>
+        <p class="stop-note">If Windows says Smart App Control blocked me, stop there and tell Tucker. Please don't turn Smart App Control off. That PC can't run me yet.</p>
         <p class="fine"><a href="https://github.com/TuckerBrady/nolan/releases/latest/download/NOLAN-Setup.exe">Download for Windows</a></p>
       </div>
     </div>
