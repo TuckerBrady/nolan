@@ -129,7 +129,8 @@ test('REQ-4465-3: no inline style or handler anywhere on the page can hide or re
 // the whole guide still shows (heading, three steps, stop note, link) at desktop and phone
 // width, then updates the pin. The guide's own rules must stay exactly as below.
 const STYLE_SHA256 = '50b8898d9c115acbe4c526e4177256ab0a96e19492a101792ca7dffd3ddd4860';
-const SCRIPT_SHA256 = '8301a84d71de3c2b40156deb2cff63f3738477a474824b0eeaa0ddcf5bf35dcc';
+const SCRIPT_SHA256 = '4600363239d63e62728c96016961e0fa649b50ec68eb9183b4dbf30b003c8676';
+const BRAIN_SHA256 = '42dfc63fb1b0b055896f0dcce9abd3b4510192721481bbc2f0ed1efac370f27e';
 const GUIDE_CSS = `#install-help{padding-top:0}
 .install-card{padding:28px 30px;max-width:640px;margin:0 auto}
 .install-card h2{font-size:1.35rem;font-weight:500;margin:0 0 8px}
@@ -142,7 +143,11 @@ const sha = (t) => createHash('sha256').update(t).digest('hex');
 const blocks = (tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi'))].map((m) => m[0]).join('\n');
 test('REQ-4465-3: nothing in the page styles or scripts hides or changes the guide', () => {
   assert.doesNotMatch(html, /<link\b[^>]*\bstylesheet\b/i, 'no outside stylesheet');
-  assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=/i, 'no outside script (a new one, e.g. nolan PR 1 brain3d.site.js, must be allowed here by name and pinned by hash)');
+  const scriptSrcs = [...html.matchAll(/<script\b[^>]*\bsrc\s*=\s*"([^"]*)"/gi)].map((m) => m[1]);
+  assert.deepEqual(scriptSrcs, ['brain3d.site.js'], 'the only outside script is brain3d.site.js (nolan PR 1), allowed by name and pinned by hash');
+  const brain = readFileSync(join(root, 'brain3d.site.js'), 'utf8').replace(/\r\n/g, '\n');
+  assert.equal(sha(brain), BRAIN_SHA256, 'brain3d.site.js changed: check the guide still shows whole, then update BRAIN_SHA256');
+  assert.doesNotMatch(brain, /install-help|stop-note/i, 'the brain script never touches the guide');
   assert.ok(html.includes(GUIDE_CSS), "the guide's own CSS rules are exactly as built");
   assert.equal(sha(blocks('style')), STYLE_SHA256, 'page styles changed: check the guide still shows whole, then update STYLE_SHA256');
   assert.equal(sha(blocks('script')), SCRIPT_SHA256, 'page scripts changed: check the guide still shows whole, then update SCRIPT_SHA256');
