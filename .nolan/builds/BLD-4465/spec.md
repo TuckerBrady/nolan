@@ -2,7 +2,7 @@
 
 Build: BLD-4465
 Spec-Author: Pierce
-Words: 885
+Words: 994
 Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
 
 ## Contract (from the issue)
@@ -45,6 +45,11 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 - P2: a wrong page could pass: extra paragraphs (even one advising to turn Smart App Control off) or a hidden intro went unnoticed. Fixed: REQ-4465-3 pins the whole section text and bans hidden parts; REQ-4465-8 scans the whole section.
 - P3s taken: hrefs read in any quoting (REQ-4465-6); README test pinned to the exact removal sentence as REQ-4465-9; the link colour rule no longer touches the hero's existing "Join the beta" link; the steps list has role="list" for VoiceOver.
 - P3s left: the hero guide link is a text link under 24px tall (spaced, like the page's other inline links); "It takes three clicks" is the spec's exact copy, though the Edge path plus the Windows window is closer to six clicks: flagged for Tucker's read of the text.
+
+## QA round 2 (FAIL, P2) and fixes
+- P2: a hidden guide part still passed (sr-only class, a stylesheet rule, inline style, inert). Fixed: a separate REQ-4465-3 test allows only the guide's own classes, bans hidden/inert/aria-hidden/inline style in the section, and fails on any stylesheet rule for the guide's classes that hides (display none, visibility, opacity 0, clip, 0/1px sizes, text-indent, scale 0). Checked with six wrong pages, each now fails.
+- P3-1 taken: a test pins the approved hero line and that no new colour rule reaches the hero links.
+- P3 left: a releases URL inside a script or onclick isn't read (the page has none).
 
 ## Out of scope
 Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).

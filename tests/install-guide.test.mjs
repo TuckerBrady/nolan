@@ -72,7 +72,29 @@ test('REQ-4465-3: the guide says exactly the agreed copy', () => {
   assert.equal(text(stopNote(s)[0]), COPY.stop);
   const whole = [COPY.heading, COPY.intro, ...COPY.steps, COPY.stop, 'Download for Windows'].join(' ');
   assert.equal(text(s), whole, 'the section says nothing else');
-  assert.doesNotMatch(s, /\shidden\b|aria-hidden="true"|display:\s*none|visibility:\s*hidden/i, 'no part of the guide is hidden');
+});
+
+const OWN_CLASSES = ['wrap', 'glass', 'install-card', 'note', 'install-steps', 'stop-note', 'fine'];
+test('REQ-4465-3: no part of the guide is hidden', () => {
+  const s = section();
+  assert.doesNotMatch(s, /\b(hidden|inert|aria-hidden|style)\b\s*=?/i, 'no hidden, inert, aria-hidden or inline style in the guide');
+  for (const m of s.matchAll(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/g))
+    for (const c of (m[1] ?? m[2]).split(/\s+/).filter(Boolean))
+      assert.ok(OWN_CLASSES.includes(c), `class "${c}" is one of the guide's own`);
+  const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const hides = /display\s*:\s*none|visibility\s*:\s*(hidden|collapse)|opacity\s*:\s*0(\.0*)?\s*(;|}|!)|\bclip(-path)?\s*:|(^|[;{\s])(width|height|max-height|max-width|font-size)\s*:\s*(0|1px)\b|text-indent\s*:\s*-|content-visibility\s*:\s*hidden|transform\s*:[^;}]*scale\(\s*0/i;
+  for (const rule of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+    const sel = rule[1];
+    if (!/install-help|install-card|install-steps|stop-note|\.note\b|\.glass\b|\.fine\b|(^|[\s,>~+])(section|ol|li|p|h2|a|div)\b/.test(sel)) continue;
+    if (!/install|stop-note|\.note\b|\.glass\b|\.fine\b|\.wrap\b/.test(sel)) continue;
+    assert.doesNotMatch(rule[2], hides, `CSS rule "${sel.trim()}" does not hide part of the guide`);
+  }
+});
+
+test('REQ-4465-2: the approved hero line and its Join the beta link are unchanged', () => {
+  assert.ok(html.includes(`<p class="fine">Windows only for now. Windows may say it doesn't recognise the publisher. Choose More info, then Run anyway. On a Mac? <a href="mailto:`));
+  const css = html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/)[1];
+  assert.doesNotMatch(css, /(^|[,}\s])\.(cta-row|hero)[^{,]*\.fine\s+a\b/m, 'no new colour rule reaches the hero links');
 });
 
 test('REQ-4465-4: every quoted label is in install-labels.json, and every listed label is used', () => {
