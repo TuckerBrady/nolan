@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -75,20 +76,43 @@ test('REQ-4465-3: the guide says exactly the agreed copy', () => {
 });
 
 const OWN_CLASSES = ['wrap', 'glass', 'install-card', 'note', 'install-steps', 'stop-note', 'fine'];
-test('REQ-4465-3: no part of the guide is hidden', () => {
+const OWN_TAGS = ['div', 'h2', 'p', 'ol', 'li', 'a', 'img'];
+const OWN_ATTRS = ['class', 'id', 'href', 'role', 'aria-labelledby', 'src', 'alt'];
+test('REQ-4465-3: the guide is built only from plain, always-shown parts', () => {
   const s = section();
-  assert.doesNotMatch(s, /\b(hidden|inert|aria-hidden|style)\b\s*=?/i, 'no hidden, inert, aria-hidden or inline style in the guide');
+  for (const tag of s.matchAll(/<([a-zA-Z][\w-]*)\b([^>]*)>/g)) {
+    assert.ok(OWN_TAGS.includes(tag[1].toLowerCase()), `<${tag[1]}> is allowed in the guide (no details, summary, template, style or script)`);
+    for (const at of tag[2].matchAll(/([^\s=/]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/g))
+      assert.ok(OWN_ATTRS.includes(at[1].toLowerCase()), `attribute "${at[1]}" is allowed in the guide (no hidden, inert, style, aria-hidden, title)`);
+  }
   for (const m of s.matchAll(/\bclass\s*=\s*(?:"([^"]*)"|'([^']*)')/g))
     for (const c of (m[1] ?? m[2]).split(/\s+/).filter(Boolean))
       assert.ok(OWN_CLASSES.includes(c), `class "${c}" is one of the guide's own`);
-  const css = [...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-  const hides = /display\s*:\s*none|visibility\s*:\s*(hidden|collapse)|opacity\s*:\s*0(\.0*)?\s*(;|}|!)|\bclip(-path)?\s*:|(^|[;{\s])(width|height|max-height|max-width|font-size)\s*:\s*(0|1px)\b|text-indent\s*:\s*-|content-visibility\s*:\s*hidden|transform\s*:[^;}]*scale\(\s*0/i;
-  for (const rule of css.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
-    const sel = rule[1];
-    if (!/install-help|install-card|install-steps|stop-note|\.note\b|\.glass\b|\.fine\b|(^|[\s,>~+])(section|ol|li|p|h2|a|div)\b/.test(sel)) continue;
-    if (!/install|stop-note|\.note\b|\.glass\b|\.fine\b|\.wrap\b/.test(sel)) continue;
-    assert.doesNotMatch(rule[2], hides, `CSS rule "${sel.trim()}" does not hide part of the guide`);
-  }
+});
+
+// The page's styles and scripts can hide or rewrite any part of the guide in ways a static
+// check cannot see, so their exact text is pinned. Whoever changes them opens the page, checks
+// the whole guide still shows (heading, three steps, stop note, link) at desktop and phone
+// width, then updates the pin. The guide's own rules must stay exactly as below.
+const STYLE_SHA256 = '50b8898d9c115acbe4c526e4177256ab0a96e19492a101792ca7dffd3ddd4860';
+const SCRIPT_SHA256 = '8301a84d71de3c2b40156deb2cff63f3738477a474824b0eeaa0ddcf5bf35dcc';
+const GUIDE_CSS = `#install-help{padding-top:0}
+.install-card{padding:28px 30px;max-width:640px;margin:0 auto}
+.install-card h2{font-size:1.35rem;font-weight:500;margin:0 0 8px}
+.install-steps{counter-reset:step;list-style:none;margin:22px 0;padding:0;display:grid;gap:16px}
+.install-steps li{counter-increment:step;display:flex;gap:14px;align-items:flex-start;color:var(--ink-2)}
+.install-steps li::before{content:counter(step);flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-family:var(--mono);font-size:.85rem;color:var(--ink)}
+.stop-note{margin:0 0 18px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;color:var(--ink-2)}
+.install-card .fine a{color:var(--ink-2)}`;
+const sha = (t) => createHash('sha256').update(t).digest('hex');
+const blocks = (tag) => [...html.matchAll(new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}>`, 'gi'))].map((m) => m[0]).join('\n');
+test('REQ-4465-3: nothing in the page styles or scripts hides or changes the guide', () => {
+  assert.doesNotMatch(html, /<link\b[^>]*\bstylesheet\b/i, 'no outside stylesheet');
+  assert.doesNotMatch(html, /<script\b[^>]*\bsrc\s*=/i, 'no outside script');
+  assert.ok(html.includes(GUIDE_CSS), "the guide's own CSS rules are exactly as built");
+  assert.equal(sha(blocks('style')), STYLE_SHA256, 'page styles changed: check the guide still shows whole, then update STYLE_SHA256');
+  assert.equal(sha(blocks('script')), SCRIPT_SHA256, 'page scripts changed: check the guide still shows whole, then update SCRIPT_SHA256');
+  assert.doesNotMatch(blocks('script'), /install|stop-note/i, 'no script touches the guide');
 });
 
 test('REQ-4465-2: the approved hero line and its Join the beta link are unchanged', () => {
@@ -103,7 +127,7 @@ test('REQ-4465-4: every quoted label is in install-labels.json, and every listed
   const names = labels.map((l) => l.text);
   for (const q of quoted) assert.ok(names.includes(q), `"${q}" is listed in install-labels.json`);
   for (const l of labels) {
-    assert.ok(t.includes(l.text), `listed label "${l.text}" appears in the guide`);
+    assert.ok(new RegExp(`(^|[^\\w'])${l.text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w'])`).test(t.replace(/Keep anyway|Run anyway/g, (m) => (l.text === m ? m : ''))) || t.includes(`"${l.text}"`), `listed label "${l.text}" appears in the guide`);
     assert.ok(typeof l.where === 'string' && l.where.length > 0, `"${l.text}" says where it is shown`);
     assert.ok('checked' in l, `"${l.text}" records when it was last checked`);
   }
@@ -112,7 +136,7 @@ test('REQ-4465-4: every quoted label is in install-labels.json, and every listed
 });
 
 test('REQ-4465-5: every picture in the guide exists and has alt text', () => {
-  for (const m of section().matchAll(/<img\b([^>]*)>/g)) {
+  for (const m of section().matchAll(/<img\b([^>]*)>/gi)) {
     const src = m[1].match(/\bsrc="([^"]+)"/);
     const alt = m[1].match(/\balt="([^"]*)"/);
     assert.ok(src, 'img has a src');
@@ -123,7 +147,7 @@ test('REQ-4465-5: every picture in the guide exists and has alt text', () => {
 });
 
 test('REQ-4465-6: download links all use the fixed URL and the guide has one', () => {
-  const hrefs = [...html.matchAll(/\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map((m) => decode(m[1] ?? m[2] ?? m[3]));
+  const hrefs = [...html.matchAll(/\b(?:href|action|formaction|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map((m) => decode(m[1] ?? m[2] ?? m[3]));
   const dl = hrefs.filter((h) => /download|\.exe\b|releases/i.test(h));
   assert.ok(dl.length >= 3, 'hero, guide and closing download links');
   for (const h of dl) assert.equal(h, FIXED);
@@ -141,7 +165,7 @@ test('REQ-4465-7: no emoji and no jargon in the guide', () => {
 });
 
 test('REQ-4465-8: the guide never tells the person to turn Smart App Control off', () => {
-  const t = text(section());
+  const t = text(section()) + ' ' + [...section().matchAll(/=\s*(?:"([^"]*)"|'([^']*)')/g)].map((m) => decode(m[1] ?? m[2])).join(' ');
   const bare = t.replace(/don't turn Smart App Control off/g, '');
   assert.doesNotMatch(bare, /\b(turn|switch|disable|toggle)\b[^.]*Smart App Control|Smart App Control[^.]*\b(off|disabled?)\b/i);
   assert.match(t, /don't turn Smart App Control off/);

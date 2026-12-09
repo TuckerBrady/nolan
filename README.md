@@ -12,4 +12,7 @@ The section "Installing me while I'm new" sits right under the hero's Download b
 
 ## Checks
 
+The install guide test pins the exact text of the page's `<style>` and `<script>` blocks (STYLE_SHA256, SCRIPT_SHA256 in `tests/install-guide.test.mjs`), because a style or script can hide part of the guide where a static check can't see it. After any style or script change, open the page at desktop and phone width, check the whole guide shows, then update the two pins.
+
+
 `node --test` (no install needed). Download links must all be the fixed `releases/latest/download/NOLAN-Setup.exe` URL; the button downloads and never opens a GitHub page.

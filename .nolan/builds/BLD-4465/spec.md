@@ -2,7 +2,7 @@
 
 Build: BLD-4465
 Spec-Author: Pierce
-Words: 994
+Words: 1149
 Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-29, v1.0), copied here as the contract, with build notes after it.
 
 ## Contract (from the issue)
@@ -50,6 +50,11 @@ Issue: #523 (epic #521). Spec: Pierce's engineering spec on the issue (2026-11-2
 - P2: a hidden guide part still passed (sr-only class, a stylesheet rule, inline style, inert). Fixed: a separate REQ-4465-3 test allows only the guide's own classes, bans hidden/inert/aria-hidden/inline style in the section, and fails on any stylesheet rule for the guide's classes that hides (display none, visibility, opacity 0, clip, 0/1px sizes, text-indent, scale 0). Checked with six wrong pages, each now fails.
 - P3-1 taken: a test pins the approved hero line and that no new colour rule reaches the hero links.
 - P3 left: a releases URL inside a script or onclick isn't read (the page has none).
+
+## QA round 3 (FAIL, P2) and fixes
+- P2: a pattern ban can't see every way to hide or add text (a ::after content rule, structural selectors, title attributes, font-size:0px, a closed details). Fixed with allow-lists and pins: the section may hold only div/h2/p/ol/li/a/img with class/id/href/role/aria-labelledby/src/alt and the guide's own classes; the guide's CSS rules are pinned exactly; the page's whole style and script text are pinned by SHA-256 (README says how to re-check the guide and update them); no outside stylesheet or script; no script names the guide. The Smart App Control scan covers attribute values. Each of QA's wrong pages now fails.
+- P3s taken: <IMG> in any case; links read from href, action, formaction and src; labels match as whole words (an extra "Run" label fails).
+- Cost, accepted: any later style or script change (e.g. nolan PR 1, the brain) must update the two pins after looking at the guide.
 
 ## Out of scope
 Signing (S3-T4, #525), Mac, an in-app guide, translation, screenshots (owed, above).
