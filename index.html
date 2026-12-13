@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOLAN - your personal chief of staff</title>
-<meta name="description" content="Tell NOLAN what you need in plain words. NOLAN gets it done, and nothing leaves without your OK. Invite-only beta.">
+<meta name="description" content="NOLAN is your personal chief of staff. Tell it what you need in plain words. It uses the AIs you already have, remembers how you work, and nothing leaves without your OK. Invite-only beta.">
 <meta name="theme-color" content="#03060c">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="NOLAN">
-<meta property="og:description" content="Tell NOLAN what you need in plain words. NOLAN gets it done, and nothing leaves without your OK.">
+<meta property="og:description" content="Your personal chief of staff. One place for every AI you use, with a memory you can read, and nothing leaves without your OK.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
@@ -135,7 +135,7 @@ h3{font-weight:500;font-size:1.15rem;line-height:1.35;margin:0 0 8px}
 
 
 .trust{display:grid;gap:18px}
-@media (min-width:900px){.trust{grid-template-columns:1fr 1fr}}
+@media (min-width:900px){.trust{grid-template-columns:repeat(3,1fr)}}
 .trust .glass{padding:28px}
 .ic{width:40px;height:40px;margin-bottom:16px;color:#dbe6ff}
 
@@ -143,6 +143,13 @@ h3{font-weight:500;font-size:1.15rem;line-height:1.35;margin:0 0 8px}
 .ais li{padding:10px 18px;border-radius:999px;font-size:1rem}
 .note{color:var(--ink-3);font-size:.95rem;max-width:60ch;margin:0}
 
+.strap{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:-16px 0 32px}
+.mem{margin-top:26px}
+.next{display:grid;gap:18px}
+@media (min-width:900px){.next{grid-template-columns:1fr 1fr}}
+.next .glass{padding:28px}
+.next p{margin:0;color:var(--ink-2)}
+.soon{display:inline-block;margin:0 0 14px;padding:3px 11px;border:1px solid var(--line);border-radius:999px;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
 .closing{text-align:center}
 .closing .sub{margin-inline:auto}
 footer{padding:40px 0 56px;border-top:1px solid rgba(255,255,255,.07)}
@@ -199,6 +206,7 @@ html:not(.js) .brain-frame{display:none}
       <div class="core-box" aria-hidden="true"><canvas id="core"></canvas></div>
       <h1 id="hero-title" class="reveal">Hello. I'm NOLAN.</h1>
       <p class="lede reveal" style="--d:1">Tell me what you need in your own words. I get it done, and nothing leaves without your OK.</p>
+      <p class="strap reveal" style="--d:1">Your chief of staff. One place for every AI you use.</p>
       <div class="cta-row reveal" style="--d:2">
         <a class="btn" href="https://github.com/TuckerBrady/nolan/releases/latest/download/NOLAN-Setup.exe">Download for Windows</a>
         <p class="fine">Windows only for now. Windows may say it doesn't recognise the publisher. Choose More info, then Run anyway. On a Mac? <a href="mailto:tuck.al.brady+nolan@gmail.com?subject=NOLAN%20beta">Join the beta</a> by email.</p>
@@ -291,6 +299,11 @@ html:not(.js) .brain-frame{display:none}
           <h3>Your keys stay on your computer</h3>
           <p>The keys that connect me to your AI accounts are stored on your own computer, not on any server of ours.</p>
         </div>
+        <div class="glass reveal" style="--d:2">
+          <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 20s5-9 13-9 13 9 13 9-5 9-13 9-13-9-13-9z" stroke-linejoin="round"/><circle cx="20" cy="20" r="4"/></svg>
+          <h3>Your notes are yours to read</h3>
+          <p>What I learn about you is kept as notes you can open. Change one, mark it private, or remove them all. Only you see your personal notes.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -315,7 +328,7 @@ html:not(.js) .brain-frame{display:none}
     <div class="wrap">
       <p class="eyebrow reveal">Memory</p>
       <h2 id="memory-title" class="reveal">Everything you tell me, connected.</h2>
-      <p class="sub reveal" style="--d:1">Each dot is something I remember. Drag to turn it, click a dot to look inside.</p>
+      <p class="sub reveal" style="--d:1">Each dot is something I remember, and each line is a link between two notes. Drag to turn it, click a dot to look inside.</p>
       <div class="brain-frame">
         <canvas id="brain" tabindex="0" role="img" aria-label="A 3D map of an example memory: 112 notes shown as dots, coloured by topic and joined by 263 links. Bigger dots link to more notes. Drag or use the arrow keys to turn it. Click into it to zoom with the scroll wheel, and press Escape to let go. Click a dot to look inside that note. A text version follows."></canvas>
       </div>
@@ -332,6 +345,50 @@ html:not(.js) .brain-frame{display:none}
         <li><b>Learning</b>, 10 notes: negotiation notes, excel tricks, memory palace, reading list, sketching, typing speed, course finance, history books, public speaking, spanish lessons.</li>
         </ul>
       </details>
+      <div class="trust mem">
+        <div class="glass reveal">
+          <h3>Notes, not a black box</h3>
+          <p>What I remember is written down as plain notes. You can open any of them and see exactly what I know.</p>
+        </div>
+        <div class="glass reveal" style="--d:1">
+          <h3>Linked, like a mind</h3>
+          <p>A note links to the notes it relates to, so I can follow a thread without starting from scratch every time.</p>
+        </div>
+        <div class="glass reveal" style="--d:2">
+          <h3>I read it before I work for you</h3>
+          <p>That is how I learn how you like to work: short answers, mornings for deep work, no calls after six.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="next" aria-labelledby="next-title">
+    <div class="wrap">
+      <p class="eyebrow reveal">Coming to the beta</p>
+      <h2 id="next-title" class="reveal">Where I am headed next.</h2>
+      <p class="sub reveal" style="--d:1">None of this is in today's download yet. It is what I am being taught now.</p>
+      <div class="next">
+        <article class="glass reveal">
+          <span class="soon">Coming</span>
+          <h3>Your Claude comes with me</h3>
+          <p>Already set Claude up your way? Your instructions, skills, commands, plugins and connectors come along, so a command like "go human mode" works here too.</p>
+        </article>
+        <article class="glass reveal" style="--d:1">
+          <span class="soon">Coming</span>
+          <h3>Point me at a folder</h3>
+          <p>Choose a folder and I read it, then turn what I learn into notes in my memory. Your files are never changed.</p>
+        </article>
+        <article class="glass reveal">
+          <span class="soon">Coming</span>
+          <h3>Topics that match what I remember</h3>
+          <p>Your chats sit under topics, and each topic lines up with the notes I keep about it, so you can start a chat about any note.</p>
+        </article>
+        <article class="glass reveal" style="--d:1">
+          <span class="soon">Coming</span>
+          <h3>Your AIs in one place</h3>
+          <p>See each AI you have connected, your plan and your usage, and everything that came over from it, with a switch for each piece.</p>
+        </article>
+      </div>
     </div>
   </section>
 
