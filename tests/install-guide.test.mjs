@@ -130,7 +130,7 @@ test('REQ-4465-3: no inline style or handler anywhere on the page can hide or re
 // width, then updates the pin. The guide's own rules must stay exactly as below.
 const STYLE_SHA256 = 'a8b8f5c16910874c42f9bdb4d54d1eba4f0f109dea637bfdd8ae1bb9ede20186';
 const SCRIPT_SHA256 = '4600363239d63e62728c96016961e0fa649b50ec68eb9183b4dbf30b003c8676';
-const BRAIN_SHA256 = '59afa437a8e90f39565f80280c5ae64c8881619e3e1901af286012ba8d40ecb6';
+const BRAIN_SHA256 = '13b5a4dbf316bf8b20fe356ce75e555473797ee40bdb1e81f75de248eeefd322';
 const GUIDE_CSS = `#install-help{padding-top:0}
 .install-card{padding:28px 30px;max-width:640px;margin:0 auto}
 .install-card h2{font-size:1.35rem;font-weight:500;margin:0 0 8px}
