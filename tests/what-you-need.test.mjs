@@ -32,5 +32,5 @@ test('it names the invite, the account, being let in and the email, and promises
 
 test('its own style never hides it', () => {
   const rules = [...html.matchAll(/[^{}]*\.need\b[^{}]*\{[^}]*\}/g)].map((m) => m[0].trim());
-  assert.deepEqual(rules, ['.need{color:var(--ink-2);max-width:46ch;margin:0 0 6px;text-wrap:balance}']);
+  assert.deepEqual(rules, ['.need{color:var(--ink-2);max-width:80ch;margin:0;text-wrap:balance}']);
 });
