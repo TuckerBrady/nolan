@@ -36,7 +36,7 @@ test("the password card is about Claude's password only: the NOLAN account has o
 test('someone with no account or no plan is sent to the same Claude pages as in the app', () => {
   const links = [...ais.matchAll(/<a href="([^"]*)">([^<]*)<\/a>/g)].map((m) => [m[2], m[1]]);
   assert.deepEqual(links, [
-    ['Make a Claude account', 'https://claude.ai/login'],
+    ['Make a Claude account', 'https://claude.ai/'],
     ["See Claude's plans", 'https://claude.com/pricing'],
   ]);
 });
