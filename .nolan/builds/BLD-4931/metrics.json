@@ -3,12 +3,12 @@
   "issue": 1592,
   "requested_at": "2026-12-24T04:42:24Z",
   "wall_time_minutes": 60,
-  "rework_rounds": 1,
-  "qa_defects": 2,
+  "rework_rounds": 2,
+  "qa_defects": 4,
   "seats": {
     "spec": "Spec agent",
     "build": "Claude Project",
     "qa": "QA agent"
   },
-  "qa_round": 2
+  "qa_round": 3
 }
