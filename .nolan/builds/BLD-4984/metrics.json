@@ -10,5 +10,5 @@
     "build": "Claude Project",
     "qa": "QA agent"
   },
-  "qa_round": 2
+  "qa_round": 3
 }
