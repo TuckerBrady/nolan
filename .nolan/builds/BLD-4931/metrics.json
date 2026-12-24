@@ -1,0 +1,14 @@
+{
+  "build": "BLD-4931",
+  "issue": 1592,
+  "requested_at": "2026-12-24T04:42:24Z",
+  "wall_time_minutes": 0,
+  "rework_rounds": 0,
+  "qa_defects": 0,
+  "seats": {
+    "spec": "Spec agent",
+    "build": "Claude Project",
+    "qa": "QA agent"
+  },
+  "qa_round": 1
+}
