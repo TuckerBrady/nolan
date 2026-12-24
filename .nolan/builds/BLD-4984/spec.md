@@ -22,13 +22,14 @@ Setup connects Claude only, and a free Claude account cannot be used. The page s
 4. Above both Download buttons: "You need an invite to use me." is now "You need an invite and a paid Claude plan."
 5. How it works: "I run a small team of AIs and pick the right one" is now "I run a small team of helpers and pick the right one".
 6. Step 2: "hand each part to the AI best suited for it" is now "hand each part to the right helper".
-7. Trust: "Your keys stay on your computer. The keys that connect me to your AI accounts are stored on your own computer, not on any server of ours." is now "Your password stays with you. You sign in on Claude's own page. I never see your password."
+7. Trust: "Your keys stay on your computer. The keys that connect me to your AI accounts are stored on your own computer, not on any server of ours." is now "Your Claude password stays with Claude. You sign in on Claude's own page. I never see your Claude password."
 8. The AI section: "Works with the AIs you already have", "Bring the AI you like. Or several.", its line, the list of five and "Free to start: a free Gemini key is all you need." are now "Works with Claude", "Bring your Claude plan.", "You need a paid Claude plan. The free one doesn't work with me." and "New to Claude? Make a Claude account. No paid plan yet? See Claude's plans."
 
 ## Settled questions
 
 - Other AIs can still be added later in the app's own settings. The page is about what a new person gets in setup, so it does not name them.
 - "Your AIs in one place" stands under "None of this is in today's download yet" and stays.
+- QA read 1 failed the first wording of item 7, "I never see your password": the NOLAN account a person also makes has a password of its own, which goes to NOLAN's account service. The line now names Claude's.
 - The list's own two style rules went with it, so the style pin in `tests/install-guide.test.mjs` is new. The guide was looked at whole at 1280 and 390 wide first.
 - `tests/what-you-need.test.mjs` pinned the old line above the buttons and is rewritten for the new one.
 - Merging publishes the page. The owner says yes to the exact words first.
