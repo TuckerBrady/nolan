@@ -128,7 +128,7 @@ test('REQ-4465-3: no inline style or handler anywhere on the page can hide or re
 // check cannot see, so their exact text is pinned. Whoever changes them opens the page, checks
 // the whole guide still shows (heading, three steps, stop note, link) at desktop and phone
 // width, then updates the pin. The guide's own rules must stay exactly as below.
-const STYLE_SHA256 = 'f206a6c23944b0c121dcc0344008a40d13d336a8a3e50d325879c5048af3da0c';
+const STYLE_SHA256 = '804d3dfd1f733d254c9e60a2000a717cd247827e8edaee0d696bab7f8d0cc30e';
 const SCRIPT_SHA256 = '4600363239d63e62728c96016961e0fa649b50ec68eb9183b4dbf30b003c8676';
 const BRAIN_SHA256 = '13b5a4dbf316bf8b20fe356ce75e555473797ee40bdb1e81f75de248eeefd322';
 const GUIDE_CSS = `#install-help{padding-top:0}

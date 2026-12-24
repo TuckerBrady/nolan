@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>NOLAN - your personal chief of staff</title>
-<meta name="description" content="NOLAN is your personal chief of staff. Tell it what you need in plain words. It uses the AIs you already have, remembers how you work, and nothing leaves without your OK. Invite-only beta.">
+<meta name="description" content="NOLAN is your personal chief of staff. Tell it what you need in plain words. It works with your paid Claude plan, remembers how you work, and nothing leaves without your OK. Invite-only beta.">
 <meta name="theme-color" content="#03060c">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="NOLAN">
-<meta property="og:description" content="Your personal chief of staff. One place for every AI you use, with a memory you can read, and nothing leaves without your OK.">
+<meta property="og:description" content="Your personal chief of staff. It works with your paid Claude plan, has a memory you can read, and nothing leaves without your OK.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
 @font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:300;font-display:swap;src:url(fonts/ibm-plex-sans-latin-300-normal.woff2) format("woff2")}
@@ -140,8 +140,6 @@ h3{font-weight:500;font-size:1.15rem;line-height:1.35;margin:0 0 8px}
 .trust .glass{padding:28px}
 .ic{width:40px;height:40px;margin-bottom:16px;color:#dbe6ff}
 
-.ais{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
-.ais li{padding:10px 18px;border-radius:999px;font-size:1rem}
 .note{color:var(--ink-3);font-size:.95rem;max-width:60ch;margin:0}
 
 .strap{font-family:var(--mono);font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);margin:-16px 0 32px}
@@ -207,9 +205,9 @@ html:not(.js) .brain-frame{display:none}
       <div class="core-box" aria-hidden="true"><canvas id="core"></canvas></div>
       <h1 id="hero-title" class="reveal">Hello. I'm NOLAN.</h1>
       <p class="lede reveal" style="--d:1">Tell me what you need in your own words. I get it done, and nothing leaves without your OK.</p>
-      <p class="strap reveal" style="--d:1">Your chief of staff. One place for every AI you use.</p>
+      <p class="strap reveal" style="--d:1">Your chief of staff. I work with your Claude plan.</p>
       <div class="cta-row reveal" style="--d:2">
-        <p class="need">You need an invite to use me. Once I'm installed, you make an account with your email. Then someone lets you in, and the phrase that wakes me comes by email.</p>
+        <p class="need">You need an invite and a paid Claude plan. Once I'm installed, you make an account with your email. Then someone lets you in, and the phrase that wakes me comes by email.</p>
         <a class="btn" href="https://github.com/TuckerBrady/nolan/releases/latest/download/NOLAN-Setup.exe">Download for Windows</a>
         <p class="fine">Windows only for now. Windows may say it doesn't recognise the publisher. Choose More info, then Run anyway. On a Mac? <a href="mailto:tuck.al.brady+nolan@gmail.com?subject=NOLAN%20beta">Join the beta</a> by email.</p>
         <p class="fine"><a href="#install-help">Windows warned you? Here's what to do.</a></p>
@@ -276,10 +274,10 @@ html:not(.js) .brain-frame{display:none}
     <div class="wrap">
       <p class="eyebrow reveal">How it works</p>
       <h2 id="how-title" class="reveal">Three steps. That is the whole manual.</h2>
-      <p class="sub reveal" style="--d:1">Behind the scenes I run a small team of AIs and pick the right one for each part of the job. You never have to manage them.</p>
+      <p class="sub reveal" style="--d:1">Behind the scenes I run a small team of helpers and pick the right one for each part of the job. You never have to manage them.</p>
       <ol class="how" role="list">
         <li class="glass reveal"><span class="num" aria-hidden="true">1</span><div><h3>Tell me</h3><p>Type it on your computer or your iPhone. Plain words are enough.</p></div></li>
-        <li class="glass reveal" style="--d:1"><span class="num" aria-hidden="true">2</span><div><h3>I get to work</h3><p>I plan it, hand each part to the AI best suited for it, and keep you posted as it moves. On iPhone, progress shows in the Dynamic Island.</p></div></li>
+        <li class="glass reveal" style="--d:1"><span class="num" aria-hidden="true">2</span><div><h3>I get to work</h3><p>I plan it, hand each part to the right helper, and keep you posted as it moves. On iPhone, progress shows in the Dynamic Island.</p></div></li>
         <li class="glass reveal" style="--d:2"><span class="num" aria-hidden="true">3</span><div><h3>You approve</h3><p>You see the result before anything goes out. One tap to approve or stop.</p></div></li>
       </ol>
     </div>
@@ -298,8 +296,8 @@ html:not(.js) .brain-frame{display:none}
         </div>
         <div class="glass reveal" style="--d:1">
           <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="9" y="18" width="22" height="15" rx="3"/><path d="M14 18v-4a6 6 0 0112 0v4" stroke-linecap="round"/><circle cx="20" cy="25.5" r="1.6" fill="currentColor" stroke="none"/></svg>
-          <h3>Your keys stay on your computer</h3>
-          <p>The keys that connect me to your AI accounts are stored on your own computer, not on any server of ours.</p>
+          <h3>Your Claude password stays with Claude</h3>
+          <p>You sign in on Claude's own page. I never see your Claude password.</p>
         </div>
         <div class="glass reveal" style="--d:2">
           <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M7 20s5-9 13-9 13 9 13 9-5 9-13 9-13-9-13-9z" stroke-linejoin="round"/><circle cx="20" cy="20" r="4"/></svg>
@@ -312,17 +310,10 @@ html:not(.js) .brain-frame{display:none}
 
   <section id="ais" aria-labelledby="ais-title">
     <div class="wrap">
-      <p class="eyebrow reveal">Works with the AIs you already have</p>
-      <h2 id="ais-title" class="reveal">Bring the AI you like. Or several.</h2>
-      <p class="sub reveal" style="--d:1">I work with the big names, and with an AI that runs on your own computer. For each job I pick the one that does it best.</p>
-      <ul class="ais reveal" role="list" style="--d:2" aria-label="Supported AIs">
-        <li class="glass">ChatGPT</li>
-        <li class="glass">Claude</li>
-        <li class="glass">Gemini</li>
-        <li class="glass">Grok</li>
-        <li class="glass">An AI on your own computer</li>
-      </ul>
-      <p class="note reveal" style="--d:3">Free to start: a free Gemini key is all you need.</p>
+      <p class="eyebrow reveal">Works with Claude</p>
+      <h2 id="ais-title" class="reveal">Bring your Claude plan.</h2>
+      <p class="sub reveal" style="--d:1">You need a paid Claude plan. The free one doesn't work with me.</p>
+      <p class="note reveal" style="--d:2">New to Claude? <a href="https://claude.ai/">Make a Claude account</a>. No paid plan yet? <a href="https://claude.com/pricing">See Claude's plans</a>.</p>
     </div>
   </section>
 
@@ -399,7 +390,7 @@ html:not(.js) .brain-frame{display:none}
       <h2 id="close-title" class="reveal">Our beta goal: from first hello to power user.</h2>
       <p class="sub reveal" style="--d:1">The aim: someone new to AI gets real work done with me in their first thirty minutes. Desktop app and iPhone app.</p>
       <div class="cta-row reveal" style="--d:2">
-        <p class="need">You need an invite to use me. Once I'm installed, you make an account with your email. Then someone lets you in, and the phrase that wakes me comes by email.</p>
+        <p class="need">You need an invite and a paid Claude plan. Once I'm installed, you make an account with your email. Then someone lets you in, and the phrase that wakes me comes by email.</p>
         <a class="btn" href="https://github.com/TuckerBrady/nolan/releases/latest/download/NOLAN-Setup.exe">Download for Windows</a>
         <p class="fine">Windows only for now. On a Mac? <a href="mailto:tuck.al.brady+nolan@gmail.com?subject=NOLAN%20beta">Join the beta</a> by email.</p>
       </div>
