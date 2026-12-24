@@ -2,7 +2,7 @@
   "build": "BLD-4931",
   "issue": 1592,
   "requested_at": "2026-12-24T04:42:24Z",
-  "wall_time_minutes": 0,
+  "wall_time_minutes": 60,
   "rework_rounds": 1,
   "qa_defects": 2,
   "seats": {
